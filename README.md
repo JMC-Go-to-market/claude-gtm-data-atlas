@@ -26,6 +26,16 @@ The server has one read-only tool, `atlas-find`, at `https://api.jaymountconsult
 
 The plugin also connects the MCP server. From a terminal, the same commands work as `claude plugin marketplace add JMC-Go-to-market/claude-gtm-data-atlas` and `claude plugin install gtm-data-atlas@gtm-data-atlas`.
 
+### Hermes Agent
+
+```
+hermes plugins install JMC-Go-to-market/claude-gtm-data-atlas
+```
+
+This installs the skill and connects the MCP server; no `mcp_servers` edit in `config.yaml` is needed. The tool shows up as `mcp__gtm-data-atlas__atlas-find`.
+
+Disclosure: each call sends the data need the agent writes (a short phrase, such as "UK company directors") to `https://api.jaymountconsulting.com/mcp/free`. Nothing else from the session is sent. No key, account or credential is read or stored, and the package runs no local code. See the [privacy policy](https://jaymountconsulting.com/privacy).
+
 ### Cursor, Codex and other agents (skills CLI)
 
 ```
@@ -60,7 +70,8 @@ It still misses some needs whose words don't appear in the sources' descriptions
 ```
 .claude-plugin/plugin.json        the Claude Code plugin, with the MCP server
 .claude-plugin/marketplace.json   a one-plugin marketplace named gtm-data-atlas
-plugin.json                       the same plugin for agent-plugins.org clients
+plugin.json                       the same plugin for agent-plugins.org clients (Hermes and others)
+mcp.json                          the MCP server for agent-plugins.org clients
 skills/gtm-data-atlas/SKILL.md    the skill
 skills/gtm-data-atlas/references/ client setup, loaded only when needed
 ```
