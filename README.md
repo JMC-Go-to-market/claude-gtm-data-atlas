@@ -30,11 +30,12 @@ The plugin also connects the MCP server. From a terminal, the same commands work
 
 ```
 hermes plugins install JMC-Go-to-market/claude-gtm-data-atlas
+hermes plugins enable gtm-data-atlas
 ```
 
-This installs the skill and connects the MCP server; no `mcp_servers` edit in `config.yaml` is needed. The tool shows up as `mcp__gtm-data-atlas__atlas-find`.
+Portable plugins install disabled, so the second line (or answering Yes at the install prompt) is needed. Once enabled, the skill loads and the MCP server connects in new sessions; no `mcp_servers` edit in `config.yaml` is needed. The tool shows up as `mcp__gtm_data_atlas__atlas_find`.
 
-Disclosure: each call sends the data need the agent writes (a short phrase, such as "UK company directors") to `https://api.jaymountconsulting.com/mcp/free`. Nothing else from the session is sent. No key, account or credential is read or stored, and the package runs no local code. See the [privacy policy](https://jaymountconsulting.com/privacy).
+Disclosure: each call sends the data need the agent writes (a short phrase, such as "UK company directors", which can include details from your request) to `https://api.jaymountconsulting.com/mcp/free`, along with standard MCP connection data (client name, version and capabilities). The skill never asks the agent to send files, conversation history or credentials. No key, account or credential is read or stored, and the package runs no local code. See the [privacy policy](https://jaymountconsulting.com/privacy).
 
 ### Cursor, Codex and other agents (skills CLI)
 
