@@ -33,11 +33,11 @@ jobs:
             // the agent (or person) that made it, so the org-wide issue queue stays true
             // without anyone remembering to update it.
             //
-            //   Closes #12                                   same-repo issue, closed on merge
-            //   Refs JMC-Go-to-market/jmc-architecture#560   cross-repo issue
+            //   Closes #<n>                                 same-repo issue, closed on merge
+            //   Refs JMC-Go-to-market/<repo>#<n>   cross-repo issue
             // Only a closing keyword (close/fix/resolve) needs an open issue. "Refs" or
             // "Part of" may point at a closed issue: follow-up work on a finished issue.
-            //   Agent: claude-code / coordinator-1025 / jay-mac
+            //   Agent: <harness> / <session> / <machine>
 
             const ORG = "JMC-Go-to-market";
 
